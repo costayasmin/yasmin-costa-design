@@ -1,0 +1,52 @@
+/* Yasmin Costa Design — estilos globais e animações */
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#F7F1EA}
+img{max-width:100%}
+a{color:#8A5129}a:hover{color:#4A2E1F}
+html{scroll-behavior:smooth}
+details summary{list-style:none;cursor:pointer}
+details summary::-webkit-details-marker{display:none}
+details[open] .faq-plus{transform:rotate(45deg)}
+@keyframes yc-marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes yc-marq-rev{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes yc-spin{to{transform:rotate(360deg)}}
+@keyframes yc-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.yc-marq{animation:yc-marq 38s linear infinite}
+.yc-marq-rev{animation:yc-marq-rev 44s linear infinite}
+.yc-spin{animation:yc-spin 22s linear infinite}
+.yc-float{animation:yc-float 6s ease-in-out infinite}
+.yc-float-2{animation:yc-float 7s ease-in-out 1.2s infinite}
+.yc-lift{transition:transform .35s ease, box-shadow .35s ease}
+.yc-lift:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(43,29,21,.14)}
+.yc-btn{transition:transform .2s ease, background .2s ease}
+.yc-btn:hover{transform:translateY(-2px)}
+.yc-outline{color:transparent;-webkit-text-stroke:1.5px #B98A5E}
+.yc-outline-soft{color:transparent;-webkit-text-stroke:1.5px #DCCAB4}
+.yc-shine{position:relative;overflow:hidden}
+.yc-shine::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.45),rgba(255,255,255,0));transform:skewX(-20deg);animation:yc-shine 3.4s ease-in-out infinite;pointer-events:none}
+.yc-shine-dark::after{background:linear-gradient(100deg,rgba(138,81,41,0),rgba(138,81,41,.25),rgba(138,81,41,0))}
+@keyframes yc-shine{0%{left:-70%}60%,100%{left:130%}}
+.yc-pause:hover{animation-play-state:paused}
+.yc-lift-dark:hover{box-shadow:0 22px 46px rgba(43,29,21,.38)}
+.yc-wa{display:none}
+@media (min-width: 900px){.yc-sobre-vis{width:116% !important;margin-left:-12%}}
+@media (min-width: 900px){
+.yc-stagger > :nth-child(even){transform:translateY(24px)}
+.yc-stagger > .yc-lift:nth-child(even):hover{transform:translateY(18px)}
+.yc-steps > :nth-child(even){margin-top:56px}
+}
+@media (max-width: 760px){
+.yc-nav{display:none !important}
+.yc-wa{display:flex !important}
+.yc-hide-m{display:none !important}
+}
+@media (prefers-reduced-motion: reduce){
+.yc-marq,.yc-marq-rev,.yc-spin,.yc-float,.yc-float-2,.yc-shine::after{animation:none}
+}
+
+/* Pausa animações quando a aba está em segundo plano (controlado por main.js) */
+.yc-marq,.yc-marq-rev,.yc-spin,.yc-float,.yc-float-2,.yc-shine::after{animation-play-state:var(--yc-play,running)}
+.yc-pause:hover{animation-play-state:paused}
+
+/* Celular: aproxima o texto do topo da foto */
+@media (max-width: 760px){.yc-hero-txt{padding-bottom:16px !important}}
